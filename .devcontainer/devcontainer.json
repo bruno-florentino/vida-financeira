@@ -1,0 +1,39 @@
+{
+  "name": "Claude Code Dev Environment",
+  "build": {
+    "dockerfile": "dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "github.gitAuthentication": true,
+        "git.enableSmartCommit": true
+      },
+      "extensions": [
+        "anthropic.claude-dev",
+        "ms-vscode-remote.remote-containers",
+        "GitHub.vscode-pull-request-github"
+      ]
+    }
+  },
+  "remoteUser": "node",
+  "remoteEnv": {
+    "GH_TOKEN": "${localEnv:GH_TOKEN}"
+  },
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/app,type=bind"
+  ],
+  "containerEnv": {
+    "ANTHROPIC_BASE_URL": "http://ollama:11434",
+    "ANTHROPIC_API_KEY": "sk-no-key-required",
+    "ANTHROPIC_MODEL": "claude-local:latest",
+    "ANTHROPIC_AUTH_TOKEN":"ollama",
+    "CLAUDE_CODE_USE_LOCAL": "true",
+    "SHELL": "/bin/bash"
+  },
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway",
+    "--network=localai_default"
+  ],
+  "workspaceFolder": "/app"
+}

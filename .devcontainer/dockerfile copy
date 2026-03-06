@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+RUN apk add --no-cache \
+    ca-certificates \
+    git \
+    openssh-client \
+    github-cli \
+    && npm install -g @anthropic-ai/claude-code \
+    && rm -rf /var/cache/apk/*
+
+WORKDIR /app
+
+RUN mkdir -p /home/node/.config/gh /home/node/.local/share/claude-code \
+    && chown -R node:node /home/node /app
+
+USER node
+
+CMD ["claude"]

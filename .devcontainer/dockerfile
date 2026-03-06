@@ -1,0 +1,26 @@
+# Mudamos para Debian-Slim: resolve o erro "No suitable shell found"
+FROM node:20-bookworm-slim
+
+# Instalamos as ferramentas que o Claude Code precisa para agir no GitHub e no terminal
+RUN apt-get update && apt-get install -y \
+    ca-certificates \
+    git \
+    bash \
+    openssh-client \
+    gh \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalação do Claude Code
+RUN npm install -g @anthropic-ai/claude-code
+
+WORKDIR /app
+
+# Configuração de permissões para o usuário node
+RUN mkdir -p /home/node/.config/gh /home/node/.local/share/claude-code \
+    && chown -R node:node /home/node /app
+
+USER node
+
+# O comando inicia o Claude diretamente
+# As variáveis ANTHROPIC_BASE_URL e CLAUDE_MODEL devem ser passadas no 'docker run'
+CMD ["claude"]
